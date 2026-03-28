@@ -1,9 +1,17 @@
+import json
+
+def cargar_usuarios():
+     with open("usuarios.json", "r") as archivo:
+          datos = json.load(archivo)
+          return datos
 
 
-usuarios = [
-    {"nombre": "Nacho", "saldo": 6000},
-    {"nombre": "Sharon", "saldo": 10000}
-]
+usuarios = cargar_usuarios()
+
+def guardar_usuarios(usuarios):
+     with open("usuarios.json", "w") as archivo:
+          json.dump(usuarios, archivo)
+
 
 def ver_saldo(usuarios, nombre):
     encontrado = False
@@ -22,6 +30,7 @@ def depositar(usuarios, nombre, monto):
         if cliente["nombre"] == nombre:
             cliente["saldo"] += monto
             print("Deposito exitoso!")
+            guardar_usuarios(usuarios)
             encontrado = True
     if not encontrado:
             print("Usuario no encontrado")
@@ -35,6 +44,7 @@ def retirar(usuarios, nombre, monto):
             else:
                 cliente["saldo"] -= monto
                 print("Retiro exitoso")
+                guardar_usuarios(usuarios)
                 encontrado = True
     if not encontrado:
             print("Usuario no encontrado")
